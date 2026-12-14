@@ -41,3 +41,11 @@ Then open [http://localhost:3000](http://localhost:3000).
 - Prettier, so formatting is never a review topic.
 - A dev mode with watch and restart.
 - Dependabot for dependency updates.
+
+## Known issues
+
+- A failed request stays in the cache. The page does not try again until a reload.
+- Cached data does not expire. It stays until `wipeCache` runs.
+- On the server, all requests share one cache. Two requests at the same time can mix their data.
+- The data sent to the browser is not escaped. A `'` or `</script>` in the data can break the page.
+- `JSON.parse` in `initializeCache` has no `try/catch`. A `\` in the data can make it throw. Then the app never starts in the browser.
