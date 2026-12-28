@@ -58,10 +58,6 @@ const startRequest = (url: string): Promise<void> => {
   return promise;
 };
 
-/**
- * Starts at most one request per url: later callers share the pending
- * promise, and a settled entry is returned as is without a new request.
- */
 const loadIntoCache = (url: string): Promise<void> => {
   const existing = cache.get(url);
   if (!existing) return startRequest(url);
